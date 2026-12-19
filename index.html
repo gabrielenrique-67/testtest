@@ -6,8 +6,14 @@
 <label>Total tagihan (Rp)<input id=t type=number min=0 oninput=h()></label>
 <label>Jumlah orang<input id=n type=number min=1 value=2 oninput=h()></label>
 <div id=h></div>
+<button id=b type=button onclick=salin() hidden>Salin hasil</button>
 <script>
 function h(){let t=+document.getElementById('t').value,n=+document.getElementById('n').value;
-document.getElementById('h').textContent=t>0&&n>0?'Per orang: '+Math.ceil(t/n).toLocaleString('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}):''}
+let s=t>0&&n>0?'Per orang: '+Math.ceil(t/n).toLocaleString('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}):'';
+document.getElementById('h').textContent=s;document.getElementById('b').hidden=!s}
+function salin(){let s=document.getElementById('h').textContent,b=document.getElementById('b');
+function ok(){b.textContent='Tersalin!';setTimeout(function(){b.textContent='Salin hasil'},1500)}
+if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(s).then(ok)}
+else{let a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()}}
 </script>
 </html>
