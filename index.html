@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="id"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Patungan Anak Kos</title>
+<style>body{font-family:sans-serif;max-width:360px;margin:40px auto;padding:0 16px}input,button{width:100%;padding:10px;margin:6px 0;box-sizing:border-box;font-size:16px}#h{font-size:24px;font-weight:700;margin-top:16px}</style>
+<h2>Patungan Anak Kos</h2>
+<label>Total tagihan (Rp)<input id=t type=number min=0 oninput=h()></label>
+<label>Jumlah orang<input id=n type=number min=1 value=2 oninput=h()></label>
+<div id=h></div>
+<script>
+function h(){let t=+document.getElementById('t').value,n=+document.getElementById('n').value;
+document.getElementById('h').textContent=t>0&&n>0?'Per orang: '+Math.ceil(t/n).toLocaleString('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}):''}
+</script>
+</html>
